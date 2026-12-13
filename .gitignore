@@ -1,0 +1,18 @@
+# IntelliJ
+.idea/
+
+# Backend
+mysteria-backend/target/
+
+# Frontend
+mysteria-frontend/node_modules/
+mysteria-frontend/dist/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.backup
+
+# OS
+.DS_Store
+Thumbs.db

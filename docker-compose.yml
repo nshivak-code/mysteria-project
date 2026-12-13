@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:17
+    container_name: mysteria-postgres
+    environment:
+      POSTGRES_DB: mysteria
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+
+  backend:
+    build: ./mysteria-backend
+    container_name: mysteria-backend
+    ports:
+      - "8080:8080"
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/mysteria
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+
+    depends_on:
+      - postgres
+
+  frontend:
+    build: ./mysteria-frontend
+    container_name: mysteria-frontend
+    ports:
+      - "3000:80"
+
+    depends_on:
+      - backend

@@ -1,0 +1,30 @@
+name: Frontend Build
+
+on:
+  push:
+    paths:
+      - 'mysteria-frontend/**'
+
+jobs:
+
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Dependencies
+        working-directory: mysteria-frontend
+        run: npm install
+
+      - name: Build Frontend
+        working-directory: mysteria-frontend
+        run: npm run build

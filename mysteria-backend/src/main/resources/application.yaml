@@ -1,0 +1,22 @@
+
+server:
+  port: ${PORT:8091}
+
+spring:
+  application:
+    name: mysteria
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/mysteria_db
+    username: postgres
+    password: shiva
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
