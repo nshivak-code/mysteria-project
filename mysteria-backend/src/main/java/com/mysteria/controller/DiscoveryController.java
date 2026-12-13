@@ -80,12 +80,13 @@ public class DiscoveryController {
 
         return service.search(keyword);
     }
+
     @GetMapping("/status/{status}")
     public List<DiscoveryArticle>
     getByStatus(
             @PathVariable
-            DiscoveryStatus status) {
+            DiscoveryStatus statuss) {
 
-        return service.getByStatus(status);
+        return service.getByStatus(statuss);
     }
 }
